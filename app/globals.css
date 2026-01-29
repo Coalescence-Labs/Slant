@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Load Inter font at runtime (won't break build) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+:root {
+  /* Typography */
+  --font-satoshi: "Satoshi", system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Light Mode Colors */
+  --color-cream-50: #faf7f0;
+  --color-cream-100: #f5f1e8;
+  --color-cream-200: #ede8dc;
+
+  /* Dark Mode Colors */
+  --color-dark-bg: #0a0a0a;
+  --color-dark-surface: #141414;
+  --color-dark-elevated: #1a1a1a;
+  --color-dark-border: #2a2a2a;
+  --color-dark-muted: #3a3a3a;
+  --color-dark-graphite: #252525;
+  --color-dark-text-primary: #f5f5f5;
+  --color-dark-text-secondary: #d4d4d4;
+  --color-dark-text-tertiary: #a3a3a3;
+
+  /* Accent Colors - Light Mode */
+  --color-accent-light: #d4a574; /* terracotta-400 */
+  --color-accent-light-hover: #c8966a; /* terracotta-500 */
+  --color-accent-light-active: #b8855f; /* terracotta-600 */
+
+  /* Accent Colors - Dark Mode (toned down, softer) */
+  --color-accent-dark: #e8b88a; /* Softer terracotta for dark */
+  --color-accent-dark-hover: #f0c9a8; /* Even softer on hover */
+  --color-accent-dark-active: #d4a574; /* Slightly more vibrant on active */
+
+  /* Focus Ring Colors - Toned down with opacity */
+  --color-focus-ring-light: rgba(
+    212,
+    165,
+    116,
+    0.4
+  ); /* terracotta-400 at 40% opacity */
+  --color-focus-ring-dark: rgba(
+    232,
+    184,
+    138,
+    0.35
+  ); /* Softer amber at 35% opacity */
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 200ms ease-out;
+  --transition-slow: 300ms ease-out;
+  --transition-focus: 200ms cubic-bezier(0.4, 0, 0.2, 1); /* Smooth focus transitions */
+}
+
+.dark {
+  /* Dark mode overrides can be added here if needed */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  /* Dark mode prose styles for better readability */
+  .dark .prose {
+    color: #f5f5f5;
+  }
+
+  .dark .prose p {
+    color: #d4d4d4;
+  }
+
+  .dark .prose strong {
+    color: #f5f5f5;
+  }
+
+  .dark .prose code {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+    border-color: #2a2a2a;
+  }
+
+  .dark .prose pre {
+    background-color: #1a1a1a;
+    border-color: #2a2a2a;
+  }
+}
+
+@layer utilities {
+  .scroll-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .scroll-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100vh;
+  }
+
+  /* Smooth focus ring transitions - ensures focus rings fade in smoothly */
+  .focus-ring {
+    @apply focus:outline-none;
+    transition-property: box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  /* Ensure all interactive elements have smooth transitions */
+  button,
+  input,
+  textarea,
+  select {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  /* Section gradient background - creates subtle depression effect */
+  /* Gradient transitions over ~24px (1.5rem) padding at top */
+  /* Inset shadow at bottom creates scrolling under effect */
+  .section-gradient {
+    background-image: linear-gradient(
+      to bottom,
+      #faf7f0 0%,
+      #faf7f0 2%,
+      #f9f6ef 3%,
+      #f8f5ed 4%,
+      #f7f4ec 5%,
+      #f5f1e8 6%,
+      #f5f1e8 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: inset 0 -12px 20px -8px rgba(237, 232, 220, 0.6);
+  }
+
+  .dark .section-gradient {
+    background-image: linear-gradient(
+      to bottom,
+      #141414 0%,
+      #141414 2%,
+      #141515 3%,
+      #151616 4%,
+      #151717 5%,
+      #161616 6%,
+      #161616 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    box-shadow: inset 0 -12px 20px -8px rgba(10, 10, 10, 0.5);
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-dark-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-dark-muted;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shimmer animation for loading states - text gradient mask */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  /* Light mode: gray-900 (#111827) with white shimmer */
+  background: linear-gradient(
+    90deg,
+    #111827 0%,
+    #111827 30%,
+    rgba(255, 255, 255, 0.95) 50%,
+    #111827 70%,
+    #111827 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.dark .shimmer {
+  /* Dark mode: text-primary (#f5f5f5) with brighter white shimmer */
+  background: linear-gradient(
+    90deg,
+    #f5f5f5 0%,
+    #f5f5f5 30%,
+    rgba(255, 255, 255, 0.8) 50%,
+    #f5f5f5 70%,
+    #f5f5f5 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s ease-in-out infinite;
+  display: inline-block;
+}
